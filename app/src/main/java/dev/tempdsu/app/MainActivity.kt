@@ -10,7 +10,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,7 +22,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -80,7 +78,7 @@ private fun TempDsuApp() {
                 busy = true
                 status = "Inspecting image and calculating SHA-256…"
                 val result = withContext(Dispatchers.IO) {
-                    inspectImage(uri)
+                    inspectImage(context.applicationContext, uri)
                 }
                 image = result
                 status = if (result != null) {
@@ -190,9 +188,9 @@ private fun InfoRow(label: String, value: String) {
     }
 }
 
-private fun inspectImage(uri: Uri): ImageInfo? {
+private fun inspectImage(context: android.content.Context, uri: Uri): ImageInfo? {
     return try {
-        val resolver = TempDsuAppContextHolder.context?.contentResolver ?: return null
+        val resolver = context.contentResolver
         var name = "selected-image"
         var size: Long? = null
         resolver.query(uri, null, null, null, null)?.use { cursor ->
@@ -217,10 +215,6 @@ private fun inspectImage(uri: Uri): ImageInfo? {
     } catch (_: Exception) {
         null
     }
-}
-
-private object TempDsuAppContextHolder {
-    var context: android.content.Context? = null
 }
 
 private fun formatSize(bytes: Long?): String {
