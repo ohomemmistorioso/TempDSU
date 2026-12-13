@@ -32,3 +32,8 @@ Open this directory in Android Studio with Android SDK Platform 35 installed. Al
 ## License
 
 Apache-2.0.
+
+## Build
+
+The debug APK is built automatically by GitHub Actions after pushes to `main`.
+Open the repository's **Actions** tab and download the `TempDSU-0.2-debug` artifact from a successful run.
