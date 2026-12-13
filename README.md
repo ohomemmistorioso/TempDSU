@@ -2,12 +2,13 @@
 
 **Temporary Dynamic System Manager** — an Android application for inspecting and organizing GSI images.
 
-> **Current status: prototype (0.1-dev).** This project currently imports and inspects image files only. It does not install, mount, boot, or switch Android operating systems.
+> **Current status: prototype (0.2-dev).** This project currently imports and inspects image files only. It does not install, mount, boot, or switch Android operating systems.
 
 ## Goals
 
 - Import a GSI image through Android's Storage Access Framework.
-- Display the selected file name, size, and SHA-256 digest.
+- Display selected GSI file name, size, detected container/image signature, and SHA-256 digest.
+- Show basic device diagnostics: manufacturer/model, Android version, SDK level, supported ABIs, kernel release, and advertised DSU feature.
 - Perform basic, non-destructive metadata checks.
 - Provide device diagnostics to help users research compatibility.
 - Use documented Android DSU APIs where the device and OS expose supported functionality.
